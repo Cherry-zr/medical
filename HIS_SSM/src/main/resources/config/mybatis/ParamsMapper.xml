@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.ParamsMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.Params">
+        <result column="ID" property="id" jdbcType="VARCHAR"/>
+        <result column="P_CODE" property="pCode" jdbcType="VARCHAR"/>
+        <result column="P_VALUE" property="pValue" jdbcType="VARCHAR"/>
+        <result column="P_NAME" property="pName" jdbcType="VARCHAR"/>
+        <result column="PARENT_CODE" property="parentCode" jdbcType="VARCHAR"/>
+        <result column="P_FLAG" property="pFlag" jdbcType="VARCHAR"/>
+        <result column="DISP_SN" property="dispSn" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">ID, P_CODE, P_VALUE, P_NAME, PARENT_CODE, P_FLAG, DISP_SN</sql>
+
+    <select id="getParamsByCode" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM PARAMS 
+        WHERE P_CODE = #{code} AND P_FLAG = '1' ORDER BY DISP_SN
+    </select>
+
+    <select id="getParamName" resultType="java.lang.String" parameterType="java.util.Map">
+        SELECT P_NAME FROM PARAMS WHERE P_CODE = #{code} AND P_VALUE = #{value}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM PARAMS WHERE ID = #{id,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM PARAMS WHERE ID = #{id,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.Params">
+        INSERT INTO PARAMS (ID, P_CODE, P_VALUE, P_NAME, PARENT_CODE, P_FLAG, DISP_SN)
+        VALUES (#{id,jdbcType=VARCHAR}, #{pCode,jdbcType=VARCHAR}, #{pValue,jdbcType=VARCHAR}, 
+                #{pName,jdbcType=VARCHAR}, #{parentCode,jdbcType=VARCHAR}, #{pFlag,jdbcType=VARCHAR}, #{dispSn,jdbcType=VARCHAR})
+    </insert>
+</mapper>

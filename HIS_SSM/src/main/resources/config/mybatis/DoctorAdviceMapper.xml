@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.DoctorAdviceMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.DoctorAdvice">
+        <result column="DAID" property="daid" jdbcType="VARCHAR"/>
+        <result column="ROID" property="roid" jdbcType="VARCHAR"/>
+        <result column="MEMBERID" property="memberid" jdbcType="VARCHAR"/>
+        <result column="DOCID" property="docid" jdbcType="VARCHAR"/>
+        <result column="RESULTS" property="results" jdbcType="VARCHAR"/>
+        <result column="PRESCRIPTION" property="prescription" jdbcType="VARCHAR"/>
+        <result column="CREATEDATE" property="createdate" jdbcType="DATE"/>
+        <result column="STATUS" property="status" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">DAID, ROID, MEMBERID, DOCID, RESULTS, PRESCRIPTION, CREATEDATE, STATUS</sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM DOCTORADVICE t
+        <where>
+            <if test="daid != null and daid != ''">AND t.DAID LIKE '%${daid}%'</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+        </where>
+    </select>
+
+    <select id="getAdviceList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM DOCTORADVICE t
+        <where>
+            <if test="daid != null and daid != ''">AND t.DAID LIKE '%${daid}%'</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+        </where>
+        ORDER BY t.CREATEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="getByRoid" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM DOCTORADVICE WHERE ROID = #{roid}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM DOCTORADVICE WHERE DAID = #{daid,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM DOCTORADVICE WHERE DAID = #{daid,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.DoctorAdvice">
+        INSERT INTO DOCTORADVICE (DAID, ROID, MEMBERID, DOCID, RESULTS, PRESCRIPTION, CREATEDATE, STATUS)
+        VALUES (#{daid,jdbcType=VARCHAR}, #{roid,jdbcType=VARCHAR}, #{memberid,jdbcType=VARCHAR}, 
+                #{docid,jdbcType=VARCHAR}, #{results,jdbcType=VARCHAR}, #{prescription,jdbcType=VARCHAR}, 
+                #{createdate,jdbcType=DATE}, #{status,jdbcType=VARCHAR})
+    </insert>
+</mapper>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.DrugsMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.Drugs">
+        <result column="DRUGSID" property="drugsid" jdbcType="VARCHAR"/>
+        <result column="NAME" property="name" jdbcType="VARCHAR"/>
+        <result column="PRICE" property="price" jdbcType="DECIMAL"/>
+        <result column="PURCHASEPRICE" property="purchaseprice" jdbcType="DECIMAL"/>
+        <result column="NUM" property="num" jdbcType="DECIMAL"/>
+        <result column="INTRODUCEDATE" property="introducedate" jdbcType="DATE"/>
+        <result column="PRODUCTDATE" property="productdate" jdbcType="DATE"/>
+        <result column="QUALITYPERIOD" property="qualityperiod" jdbcType="DATE"/>
+        <result column="SUPPLYUNIT" property="supplyunit" jdbcType="VARCHAR"/>
+        <result column="PRODUCTUNIT" property="productunit" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">DRUGSID, NAME, PRICE, PURCHASEPRICE, NUM, INTRODUCEDATE, PRODUCTDATE, QUALITYPERIOD, SUPPLYUNIT, PRODUCTUNIT</sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM DRUGS t
+        <where>
+            <if test="drugsid != null and drugsid != ''">AND t.DRUGSID LIKE '%${drugsid}%'</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+        </where>
+    </select>
+
+    <select id="getDrugsList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM DRUGS t
+        <where>
+            <if test="drugsid != null and drugsid != ''">AND t.DRUGSID LIKE '%${drugsid}%'</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+        </where>
+        ORDER BY t.INTRODUCEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM DRUGS WHERE DRUGSID = #{drugsid,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM DRUGS WHERE DRUGSID = #{drugsid,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.Drugs">
+        INSERT INTO DRUGS (DRUGSID, NAME, PRICE, PURCHASEPRICE, NUM, INTRODUCEDATE, PRODUCTDATE, QUALITYPERIOD, SUPPLYUNIT, PRODUCTUNIT)
+        VALUES (#{drugsid,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{price,jdbcType=DECIMAL}, 
+                #{purchaseprice,jdbcType=DECIMAL}, #{num,jdbcType=DECIMAL}, #{introducedate,jdbcType=DATE}, 
+                #{productdate,jdbcType=DATE}, #{qualityperiod,jdbcType=DATE}, #{supplyunit,jdbcType=VARCHAR}, #{productunit,jdbcType=VARCHAR})
+    </insert>
+
+    <update id="updateStock" parameterType="java.util.Map">
+        UPDATE DRUGS SET NUM = NUM - #{num} WHERE DRUGSID = #{drugsid}
+    </update>
+</mapper>

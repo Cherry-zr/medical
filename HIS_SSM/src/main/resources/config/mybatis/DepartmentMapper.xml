@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.DepartmentMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.Department">
+        <result column="DEPARTID" property="departid" jdbcType="VARCHAR"/>
+        <result column="NAME" property="name" jdbcType="VARCHAR"/>
+        <result column="USERID" property="userid" jdbcType="VARCHAR"/>
+        <result column="CREATEDATE" property="createdate" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">DEPARTID, NAME, USERID, CREATEDATE</sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM DEPARTMENT t
+        <where>
+            <if test="departid != null and departid != ''">AND t.DEPARTID LIKE '%${departid}%'</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+        </where>
+    </select>
+
+    <select id="getDeptList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM DEPARTMENT t
+        <where>
+            <if test="departid != null and departid != ''">AND t.DEPARTID LIKE '%${departid}%'</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+        </where>
+        ORDER BY t.CREATEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="getAllDept" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM DEPARTMENT ORDER BY NAME
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM DEPARTMENT WHERE DEPARTID = #{departid,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM DEPARTMENT WHERE DEPARTID = #{departid,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.Department">
+        INSERT INTO DEPARTMENT (DEPARTID, NAME, USERID, CREATEDATE)
+        VALUES (#{departid,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{userid,jdbcType=VARCHAR}, #{createdate,jdbcType=DATE})
+    </insert>
+
+    <update id="updateByPrimaryKey" parameterType="com.inspur.ssm.pojo.Department">
+        UPDATE DEPARTMENT SET NAME = #{name,jdbcType=VARCHAR}, USERID = #{userid,jdbcType=VARCHAR}, CREATEDATE = #{createdate,jdbcType=DATE}
+        WHERE DEPARTID = #{departid,jdbcType=VARCHAR}
+    </update>
+</mapper>

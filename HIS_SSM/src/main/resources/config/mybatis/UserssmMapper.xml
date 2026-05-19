@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.UserssmMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.Userssm">
+        <result column="ID" property="id" jdbcType="VARCHAR"/>
+        <result column="USERNAME" property="username" jdbcType="VARCHAR"/>
+        <result column="PASSWORD" property="password" jdbcType="VARCHAR"/>
+        <result column="ROLE" property="role" jdbcType="VARCHAR"/>
+        <result column="REALNAME" property="realname" jdbcType="VARCHAR"/>
+        <result column="TEL" property="tel" jdbcType="VARCHAR"/>
+        <result column="AGE" property="age" jdbcType="DECIMAL"/>
+        <result column="SEX" property="sex" jdbcType="VARCHAR"/>
+        <result column="ADDRESS" property="address" jdbcType="VARCHAR"/>
+        <result column="CREATEDATE" property="createdate" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID, USERNAME, PASSWORD, ROLE, REALNAME, TEL, AGE, SEX, ADDRESS, CREATEDATE
+    </sql>
+
+    <sql id="query_user_where">
+        <if test="id != null and id != ''">
+            AND t.ID LIKE '%${id}%'
+        </if>
+        <if test="username != null and username != ''">
+            AND t.USERNAME LIKE '%${username}%'
+        </if>
+        <if test="role != null and role != ''">
+            AND t.ROLE = #{role}
+        </if>
+    </sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM USERSSM t
+        <where>
+            <include refid="query_user_where"/>
+        </where>
+    </select>
+
+    <select id="getUserList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM USERSSM t
+        <where>
+            <include refid="query_user_where"/>
+        </where>
+        ORDER BY t.CREATEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="finduser" resultType="com.inspur.ssm.pojo.Userssm" parameterType="com.inspur.ssm.pojo.Userssm">
+        SELECT t1.ID, t1.USERNAME, t1.ROLE, t1.REALNAME, t1.PASSWORD 
+        FROM USERSSM t1
+        WHERE t1.USERNAME = #{username} AND t1.PASSWORD = #{password}
+        UNION
+        SELECT t2.DOCID, t2.NAME, t2.ROLE, t2.REALNAME, t2.PASSWORD 
+        FROM DOCTORS t2
+        WHERE t2.NAME = #{username} AND t2.PASSWORD = #{password}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM USERSSM WHERE ID = #{id,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM USERSSM WHERE ID = #{id,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.Userssm">
+        INSERT INTO USERSSM (ID, USERNAME, PASSWORD, ROLE, REALNAME, TEL, AGE, SEX, ADDRESS, CREATEDATE)
+        VALUES (#{id,jdbcType=VARCHAR}, #{username,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, 
+                #{role,jdbcType=VARCHAR}, #{realname,jdbcType=VARCHAR}, #{tel,jdbcType=VARCHAR}, 
+                #{age,jdbcType=DECIMAL}, #{sex,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, 
+                #{createdate,jdbcType=DATE})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.inspur.ssm.pojo.Userssm">
+        INSERT INTO USERSSM
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">ID,</if>
+            <if test="username != null">USERNAME,</if>
+            <if test="password != null">PASSWORD,</if>
+            <if test="role != null">ROLE,</if>
+            <if test="realname != null">REALNAME,</if>
+            <if test="tel != null">TEL,</if>
+            <if test="age != null">AGE,</if>
+            <if test="sex != null">SEX,</if>
+            <if test="address != null">ADDRESS,</if>
+            <if test="createdate != null">CREATEDATE,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=VARCHAR},</if>
+            <if test="username != null">#{username,jdbcType=VARCHAR},</if>
+            <if test="password != null">#{password,jdbcType=VARCHAR},</if>
+            <if test="role != null">#{role,jdbcType=VARCHAR},</if>
+            <if test="realname != null">#{realname,jdbcType=VARCHAR},</if>
+            <if test="tel != null">#{tel,jdbcType=VARCHAR},</if>
+            <if test="age != null">#{age,jdbcType=DECIMAL},</if>
+            <if test="sex != null">#{sex,jdbcType=VARCHAR},</if>
+            <if test="address != null">#{address,jdbcType=VARCHAR},</if>
+            <if test="createdate != null">#{createdate,jdbcType=DATE},</if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.inspur.ssm.pojo.Userssm">
+        UPDATE USERSSM
+        <set>
+            <if test="username != null">USERNAME = #{username,jdbcType=VARCHAR},</if>
+            <if test="password != null">PASSWORD = #{password,jdbcType=VARCHAR},</if>
+            <if test="role != null">ROLE = #{role,jdbcType=VARCHAR},</if>
+            <if test="realname != null">REALNAME = #{realname,jdbcType=VARCHAR},</if>
+            <if test="tel != null">TEL = #{tel,jdbcType=VARCHAR},</if>
+            <if test="age != null">AGE = #{age,jdbcType=DECIMAL},</if>
+            <if test="sex != null">SEX = #{sex,jdbcType=VARCHAR},</if>
+            <if test="address != null">ADDRESS = #{address,jdbcType=VARCHAR},</if>
+            <if test="createdate != null">CREATEDATE = #{createdate,jdbcType=DATE},</if>
+        </set>
+        WHERE ID = #{id,jdbcType=VARCHAR}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.inspur.ssm.pojo.Userssm">
+        UPDATE USERSSM
+        SET USERNAME = #{username,jdbcType=VARCHAR},
+            PASSWORD = #{password,jdbcType=VARCHAR},
+            ROLE = #{role,jdbcType=VARCHAR},
+            REALNAME = #{realname,jdbcType=VARCHAR},
+            TEL = #{tel,jdbcType=VARCHAR},
+            AGE = #{age,jdbcType=DECIMAL},
+            SEX = #{sex,jdbcType=VARCHAR},
+            ADDRESS = #{address,jdbcType=VARCHAR},
+            CREATEDATE = #{createdate,jdbcType=DATE}
+        WHERE ID = #{id,jdbcType=VARCHAR}
+    </update>
+</mapper>

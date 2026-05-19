@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.CostSettleDetailsMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.CostSettleDetails">
+        <result column="ID" property="id" jdbcType="VARCHAR"/>
+        <result column="MEMBERID" property="memberid" jdbcType="VARCHAR"/>
+        <result column="ROID" property="roid" jdbcType="VARCHAR"/>
+        <result column="SETTLEAMOUNT" property="settleamount" jdbcType="DECIMAL"/>
+        <result column="USERID" property="userid" jdbcType="VARCHAR"/>
+        <result column="CREATEDATE" property="createdate" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">ID, MEMBERID, ROID, SETTLEAMOUNT, USERID, CREATEDATE</sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM COSTSETTLEDETAILS t
+        <where>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+        </where>
+    </select>
+
+    <select id="getSettleList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM COSTSETTLEDETAILS t
+        <where>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+        </where>
+        ORDER BY t.CREATEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM COSTSETTLEDETAILS WHERE ID = #{id,jdbcType=VARCHAR}
+    </select>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.CostSettleDetails">
+        INSERT INTO COSTSETTLEDETAILS (ID, MEMBERID, ROID, SETTLEAMOUNT, USERID, CREATEDATE)
+        VALUES (#{id,jdbcType=VARCHAR}, #{memberid,jdbcType=VARCHAR}, #{roid,jdbcType=VARCHAR}, 
+                #{settleamount,jdbcType=DECIMAL}, #{userid,jdbcType=VARCHAR}, #{createdate,jdbcType=DATE})
+    </insert>
+</mapper>

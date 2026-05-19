@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.MembersMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.Members">
+        <result column="MEMBERID" property="memberid" jdbcType="VARCHAR"/>
+        <result column="NAME" property="name" jdbcType="VARCHAR"/>
+        <result column="PASSWORD" property="password" jdbcType="VARCHAR"/>
+        <result column="ROLE" property="role" jdbcType="VARCHAR"/>
+        <result column="REALNAME" property="realname" jdbcType="VARCHAR"/>
+        <result column="CREDIT" property="credit" jdbcType="VARCHAR"/>
+        <result column="SEX" property="sex" jdbcType="VARCHAR"/>
+        <result column="AGE" property="age" jdbcType="DECIMAL"/>
+        <result column="TEL" property="tel" jdbcType="VARCHAR"/>
+        <result column="BALANCE" property="balance" jdbcType="DECIMAL"/>
+        <result column="ANAPHYLAXIS" property="anaphylaxis" jdbcType="VARCHAR"/>
+        <result column="CREATEDATE" property="createdate" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        MEMBERID, NAME, PASSWORD, ROLE, REALNAME, CREDIT, SEX, AGE, TEL, BALANCE, ANAPHYLAXIS, CREATEDATE
+    </sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM MEMBERS t
+        <where>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+            <if test="realname != null and realname != ''">AND t.REALNAME LIKE '%${realname}%'</if>
+        </where>
+    </select>
+
+    <select id="getMemberList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM MEMBERS t
+        <where>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+            <if test="realname != null and realname != ''">AND t.REALNAME LIKE '%${realname}%'</if>
+        </where>
+        ORDER BY t.CREATEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM MEMBERS WHERE MEMBERID = #{memberid,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM MEMBERS WHERE MEMBERID = #{memberid,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.Members">
+        INSERT INTO MEMBERS (MEMBERID, NAME, PASSWORD, ROLE, REALNAME, CREDIT, SEX, AGE, TEL, BALANCE, ANAPHYLAXIS, CREATEDATE)
+        VALUES (#{memberid,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, 
+                #{role,jdbcType=VARCHAR}, #{realname,jdbcType=VARCHAR}, #{credit,jdbcType=VARCHAR}, 
+                #{sex,jdbcType=VARCHAR}, #{age,jdbcType=DECIMAL}, #{tel,jdbcType=VARCHAR}, 
+                #{balance,jdbcType=DECIMAL}, #{anaphylaxis,jdbcType=VARCHAR}, #{createdate,jdbcType=DATE})
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.inspur.ssm.pojo.Members">
+        UPDATE MEMBERS
+        <set>
+            <if test="name != null">NAME = #{name,jdbcType=VARCHAR},</if>
+            <if test="password != null">PASSWORD = #{password,jdbcType=VARCHAR},</if>
+            <if test="role != null">ROLE = #{role,jdbcType=VARCHAR},</if>
+            <if test="realname != null">REALNAME = #{realname,jdbcType=VARCHAR},</if>
+            <if test="credit != null">CREDIT = #{credit,jdbcType=VARCHAR},</if>
+            <if test="sex != null">SEX = #{sex,jdbcType=VARCHAR},</if>
+            <if test="age != null">AGE = #{age,jdbcType=DECIMAL},</if>
+            <if test="tel != null">TEL = #{tel,jdbcType=VARCHAR},</if>
+            <if test="balance != null">BALANCE = #{balance,jdbcType=DECIMAL},</if>
+            <if test="anaphylaxis != null">ANAPHYLAXIS = #{anaphylaxis,jdbcType=VARCHAR},</if>
+            <if test="createdate != null">CREATEDATE = #{createdate,jdbcType=DATE},</if>
+        </set>
+        WHERE MEMBERID = #{memberid,jdbcType=VARCHAR}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.inspur.ssm.pojo.Members">
+        UPDATE MEMBERS
+        SET NAME = #{name,jdbcType=VARCHAR}, PASSWORD = #{password,jdbcType=VARCHAR}, ROLE = #{role,jdbcType=VARCHAR},
+            REALNAME = #{realname,jdbcType=VARCHAR}, CREDIT = #{credit,jdbcType=VARCHAR}, SEX = #{sex,jdbcType=VARCHAR},
+            AGE = #{age,jdbcType=DECIMAL}, TEL = #{tel,jdbcType=VARCHAR}, BALANCE = #{balance,jdbcType=DECIMAL},
+            ANAPHYLAXIS = #{anaphylaxis,jdbcType=VARCHAR}, CREATEDATE = #{createdate,jdbcType=DATE}
+        WHERE MEMBERID = #{memberid,jdbcType=VARCHAR}
+    </update>
+
+    <update id="updateBalance" parameterType="java.util.Map">
+        UPDATE MEMBERS SET BALANCE = BALANCE + #{amount} WHERE MEMBERID = #{memberid}
+    </update>
+</mapper>

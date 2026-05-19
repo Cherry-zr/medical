@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.RegisterOrderMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.RegisterOrder">
+        <result column="ROID" property="roid" jdbcType="VARCHAR"/>
+        <result column="MEMBERID" property="memberid" jdbcType="VARCHAR"/>
+        <result column="DEPARTID" property="departid" jdbcType="VARCHAR"/>
+        <result column="DOCID" property="docid" jdbcType="VARCHAR"/>
+        <result column="ROTIME" property="rotime" jdbcType="DATE"/>
+        <result column="STATUS" property="status" jdbcType="VARCHAR"/>
+        <result column="OPTIME" property="optime" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">ROID, MEMBERID, DEPARTID, DOCID, ROTIME, STATUS, OPTIME</sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM REGISTERORDER t
+        <where>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="status != null and status != ''">AND t.STATUS = #{status}</if>
+        </where>
+    </select>
+
+    <select id="getOrderList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM REGISTERORDER t
+        <where>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="status != null and status != ''">AND t.STATUS = #{status}</if>
+        </where>
+        ORDER BY t.ROTIME DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM REGISTERORDER WHERE ROID = #{roid,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM REGISTERORDER WHERE ROID = #{roid,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.inspur.ssm.pojo.RegisterOrder">
+        INSERT INTO REGISTERORDER (ROID, MEMBERID, DEPARTID, DOCID, ROTIME, STATUS, OPTIME)
+        VALUES (#{roid,jdbcType=VARCHAR}, #{memberid,jdbcType=VARCHAR}, #{departid,jdbcType=VARCHAR}, 
+                #{docid,jdbcType=VARCHAR}, #{rotime,jdbcType=DATE}, #{status,jdbcType=VARCHAR}, #{optime,jdbcType=DATE})
+    </insert>
+
+    <update id="updateStatus" parameterType="java.util.Map">
+        UPDATE REGISTERORDER SET STATUS = #{status}, OPTIME = NOW() WHERE ROID = #{roid}
+    </update>
+</mapper>
