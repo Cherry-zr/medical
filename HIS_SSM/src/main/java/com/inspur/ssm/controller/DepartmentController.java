@@ -21,11 +21,15 @@ public class DepartmentController {
 
     @RequestMapping("/queryDeptList")
     public String queryDeptList(HttpServletRequest request) {
-        String departname = request.getParameter("departname");
+        String departid = request.getParameter("departid");
+        String name = request.getParameter("name");
         
         Map<String, Object> params = new HashMap<>();
-        if (StringUtil.isNotEmptyString(departname)) {
-            params.put("departname", departname);
+        if (StringUtil.isNotEmptyString(departid)) {
+            params.put("departid", departid);
+        }
+        if (StringUtil.isNotEmptyString(name)) {
+            params.put("name", name);
         }
 
         Long totalCount = departmentService.getCounts(params);
@@ -44,5 +48,35 @@ public class DepartmentController {
         request.setAttribute("deptList", deptList);
         request.setAttribute("page", page);
         return "deptList";
+    }
+
+    @RequestMapping("/toUpdate")
+    public String toUpdate(HttpServletRequest request) {
+        String id = request.getParameter("id");
+        Department dept = departmentService.selectByPrimaryKey(id);
+        request.setAttribute("dept", dept);
+        return "deptUpdate";
+    }
+
+    @RequestMapping("/update")
+    public String update(HttpServletRequest request, Department dept) {
+        Department oldDept = departmentService.selectByPrimaryKey(dept.getDepartid());
+        if (oldDept == null) {
+            request.setAttribute("message", "科室不存在");
+            return "deptUpdate";
+        }
+        oldDept.setName(dept.getName());
+        oldDept.setUserid(dept.getUserid());
+        departmentService.updateByPrimaryKey(oldDept);
+        return "redirect:/department/queryDeptList";
+    }
+
+    @RequestMapping("/delete")
+    public String delete(HttpServletRequest request) {
+        String id = request.getParameter("id");
+        if (StringUtil.isNotEmptyString(id)) {
+            departmentService.deleteByPrimaryKey(id);
+        }
+        return "redirect:/department/queryDeptList";
     }
 }

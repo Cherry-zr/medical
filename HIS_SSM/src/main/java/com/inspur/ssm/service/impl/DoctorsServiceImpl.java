@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.inspur.ssm.mapper.DoctorsMapper;
 import com.inspur.ssm.pojo.Doctors;
 import com.inspur.ssm.service.DoctorsService;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,16 +29,28 @@ public class DoctorsServiceImpl implements DoctorsService {
     @Override
     public List<Map<String, Object>> getDoctorsByDept(String departid) {
         List<Doctors> list = doctorsMapper.getDoctorsByDept(departid);
-        return list.stream().map(d -> {
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Doctors d : list) {
             Map<String, Object> map = new HashMap<>();
             map.put("docid", d.getDocid());
             map.put("name", d.getRealname());
-            return map;
-        }).toList();
+            result.add(map);
+        }
+        return result;
     }
 
     @Override
     public Doctors selectByPrimaryKey(String docid) {
         return doctorsMapper.selectByPrimaryKey(docid);
+    }
+
+    @Override
+    public int updateByPrimaryKey(Doctors doctor) {
+        return doctorsMapper.updateByPrimaryKey(doctor);
+    }
+
+    @Override
+    public int deleteByPrimaryKey(String docid) {
+        return doctorsMapper.deleteByPrimaryKey(docid);
     }
 }

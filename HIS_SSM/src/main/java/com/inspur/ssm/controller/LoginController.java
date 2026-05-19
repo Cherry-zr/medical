@@ -44,6 +44,11 @@ public class LoginController {
         return "login";
     }
 
+    @RequestMapping("/userpwdupdate")
+    public String toUpdatePwd() {
+        return "userpwdupdate";
+    }
+
     @RequestMapping("/updatePwd")
     public String updatePwd(HttpServletRequest request, HttpSession session) {
         String password1 = request.getParameter("password1");

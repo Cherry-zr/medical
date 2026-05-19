@@ -9,5 +9,7 @@ public interface DrugsService {
     List<Drugs> getDrugsList(Map<String, Object> params);
     Drugs selectByPrimaryKey(String drugsid);
     int insert(Drugs drugs);
+    int updateByPrimaryKey(Drugs drugs);
+    int deleteByPrimaryKey(String drugsid);
     int updateStock(Map<String, Object> params);
 }

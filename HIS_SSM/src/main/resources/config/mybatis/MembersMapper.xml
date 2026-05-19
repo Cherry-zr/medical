@@ -24,18 +24,20 @@
     <select id="getCounts" resultType="long" parameterType="java.util.Map">
         SELECT COUNT(*) FROM MEMBERS t
         <where>
-            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
-            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
-            <if test="realname != null and realname != ''">AND t.REALNAME LIKE '%${realname}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="realname != null and realname != ''">AND t.REALNAME LIKE CONCAT('%', #{realname}, '%')</if>
+            <if test="tel != null and tel != ''">AND t.TEL LIKE CONCAT('%', #{tel}, '%')</if>
         </where>
     </select>
 
     <select id="getMemberList" resultMap="BaseResultMap" parameterType="java.util.Map">
         SELECT <include refid="Base_Column_List"/> FROM MEMBERS t
         <where>
-            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
-            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
-            <if test="realname != null and realname != ''">AND t.REALNAME LIKE '%${realname}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="realname != null and realname != ''">AND t.REALNAME LIKE CONCAT('%', #{realname}, '%')</if>
+            <if test="tel != null and tel != ''">AND t.TEL LIKE CONCAT('%', #{tel}, '%')</if>
         </where>
         ORDER BY t.CREATEDATE DESC
         LIMIT #{startIndex}, #{pageSize}

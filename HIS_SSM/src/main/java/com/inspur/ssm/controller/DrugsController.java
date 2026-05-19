@@ -21,11 +21,15 @@ public class DrugsController {
 
     @RequestMapping("/queryDrugsList")
     public String queryDrugsList(HttpServletRequest request) {
-        String drugsname = request.getParameter("drugsname");
+        String drugsid = request.getParameter("drugsid");
+        String name = request.getParameter("name");
         
         Map<String, Object> params = new HashMap<>();
-        if (StringUtil.isNotEmptyString(drugsname)) {
-            params.put("drugsname", drugsname);
+        if (StringUtil.isNotEmptyString(drugsid)) {
+            params.put("drugsid", drugsid);
+        }
+        if (StringUtil.isNotEmptyString(name)) {
+            params.put("name", name);
         }
 
         Long totalCount = drugsService.getCounts(params);
@@ -48,11 +52,15 @@ public class DrugsController {
 
     @RequestMapping("/queryDrugsStor")
     public String queryDrugsStor(HttpServletRequest request) {
-        String drugsname = request.getParameter("drugsname");
+        String drugsid = request.getParameter("drugsid");
+        String name = request.getParameter("name");
         
         Map<String, Object> params = new HashMap<>();
-        if (StringUtil.isNotEmptyString(drugsname)) {
-            params.put("drugsname", drugsname);
+        if (StringUtil.isNotEmptyString(drugsid)) {
+            params.put("drugsid", drugsid);
+        }
+        if (StringUtil.isNotEmptyString(name)) {
+            params.put("name", name);
         }
 
         Long totalCount = drugsService.getCounts(params);
@@ -71,5 +79,54 @@ public class DrugsController {
         request.setAttribute("drugsList", drugsList);
         request.setAttribute("page", page);
         return "drugsStor";
+    }
+
+    @RequestMapping("/toUpdate")
+    public String toUpdate(HttpServletRequest request) {
+        String id = request.getParameter("id");
+        Drugs drugs = drugsService.selectByPrimaryKey(id);
+        request.setAttribute("drugs", drugs);
+        return "drugsUpdate";
+    }
+
+    @RequestMapping("/update")
+    public String update(HttpServletRequest request, Drugs drugs) {
+        Drugs oldDrugs = drugsService.selectByPrimaryKey(drugs.getDrugsid());
+        if (oldDrugs == null) {
+            request.setAttribute("message", "药品不存在");
+            request.setAttribute("drugs", drugs);
+            return "drugsUpdate";
+        }
+        oldDrugs.setName(drugs.getName());
+        oldDrugs.setPrice(drugs.getPrice());
+        oldDrugs.setPurchaseprice(drugs.getPurchaseprice());
+        oldDrugs.setNum(drugs.getNum());
+        oldDrugs.setSupplyunit(drugs.getSupplyunit());
+        oldDrugs.setProductunit(drugs.getProductunit());
+        drugsService.updateByPrimaryKey(oldDrugs);
+        return "redirect:/drugs/queryDrugsList";
+    }
+
+    @RequestMapping("/issue")
+    public String issue(HttpServletRequest request) {
+        String drugsid = request.getParameter("drugsid");
+        String quantity = request.getParameter("quantity");
+        if (StringUtil.isEmptyString(drugsid) || StringUtil.isEmptyString(quantity)) {
+            return "redirect:/drugs/queryDrugsStor";
+        }
+
+        try {
+            int num = Integer.parseInt(quantity);
+            Drugs drugs = drugsService.selectByPrimaryKey(drugsid);
+            if (drugs != null && num > 0 && drugs.getNum() != null && drugs.getNum() >= num) {
+                Map<String, Object> params = new HashMap<>();
+                params.put("drugsid", drugsid);
+                params.put("num", num);
+                drugsService.updateStock(params);
+            }
+        } catch (NumberFormatException e) {
+            e.printStackTrace();
+        }
+        return "redirect:/drugs/queryDrugsStor";
     }
 }

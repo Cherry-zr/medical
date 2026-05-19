@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.inspur.ssm.mapper.ParamsMapper;
 import com.inspur.ssm.pojo.Params;
 import com.inspur.ssm.service.ParamsService;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,13 +21,15 @@ public class ParamsServiceImpl implements ParamsService {
         Map<String, Object> params = new HashMap<>();
         params.put("code", code);
         List<Params> list = paramsMapper.getParamsByCode(params);
-        
-        return list.stream().map(p -> {
+
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Params p : list) {
             Map<String, Object> map = new HashMap<>();
             map.put("value", p.getpValue());
             map.put("name", p.getpName());
-            return map;
-        }).toList();
+            result.add(map);
+        }
+        return result;
     }
 
     @Override

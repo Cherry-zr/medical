@@ -21,8 +21,9 @@
     <select id="getCounts" resultType="long" parameterType="java.util.Map">
         SELECT COUNT(*) FROM DOCTORS t
         <where>
-            <if test="docid != null and docid != ''">AND t.DOCID LIKE '%${docid}%'</if>
-            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+            <if test="docid != null and docid != ''">AND t.DOCID LIKE CONCAT('%', #{docid}, '%')</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="realname != null and realname != ''">AND t.REALNAME LIKE CONCAT('%', #{realname}, '%')</if>
             <if test="departid != null and departid != ''">AND t.DEPARTID = #{departid}</if>
         </where>
     </select>
@@ -30,8 +31,9 @@
     <select id="getDoctorList" resultMap="BaseResultMap" parameterType="java.util.Map">
         SELECT <include refid="Base_Column_List"/> FROM DOCTORS t
         <where>
-            <if test="docid != null and docid != ''">AND t.DOCID LIKE '%${docid}%'</if>
-            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+            <if test="docid != null and docid != ''">AND t.DOCID LIKE CONCAT('%', #{docid}, '%')</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="realname != null and realname != ''">AND t.REALNAME LIKE CONCAT('%', #{realname}, '%')</if>
             <if test="departid != null and departid != ''">AND t.DEPARTID = #{departid}</if>
         </where>
         ORDER BY t.CREATEDATE DESC

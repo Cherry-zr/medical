@@ -21,10 +21,18 @@ public class AdviceController {
 
     @RequestMapping("/queryAdviceList")
     public String queryAdviceList(HttpServletRequest request) {
+        String daid = request.getParameter("daid");
+        String roid = request.getParameter("roid");
         String memberid = request.getParameter("memberid");
         String docid = request.getParameter("docid");
         
         Map<String, Object> params = new HashMap<>();
+        if (StringUtil.isNotEmptyString(daid)) {
+            params.put("daid", daid);
+        }
+        if (StringUtil.isNotEmptyString(roid)) {
+            params.put("roid", roid);
+        }
         if (StringUtil.isNotEmptyString(memberid)) {
             params.put("memberid", memberid);
         }
@@ -48,5 +56,31 @@ public class AdviceController {
         request.setAttribute("adviceList", adviceList);
         request.setAttribute("page", page);
         return "adviceList";
+    }
+
+    @RequestMapping("/toUpdate")
+    public String toUpdate(HttpServletRequest request) {
+        String id = request.getParameter("id");
+        DoctorAdvice advice = doctorAdviceMapper.selectByPrimaryKey(id);
+        request.setAttribute("advice", advice);
+        return "adviceUpdate";
+    }
+
+    @RequestMapping("/update")
+    public String update(HttpServletRequest request, DoctorAdvice advice) {
+        DoctorAdvice oldAdvice = doctorAdviceMapper.selectByPrimaryKey(advice.getDaid());
+        if (oldAdvice == null) {
+            request.setAttribute("message", "诊断记录不存在");
+            request.setAttribute("advice", advice);
+            return "adviceUpdate";
+        }
+        oldAdvice.setRoid(advice.getRoid());
+        oldAdvice.setMemberid(advice.getMemberid());
+        oldAdvice.setDocid(advice.getDocid());
+        oldAdvice.setResults(advice.getResults());
+        oldAdvice.setPrescription(advice.getPrescription());
+        oldAdvice.setStatus(advice.getStatus());
+        doctorAdviceMapper.updateByPrimaryKey(oldAdvice);
+        return "redirect:/advice/queryAdviceList";
     }
 }

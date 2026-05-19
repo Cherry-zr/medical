@@ -9,5 +9,7 @@ public interface MemberService {
     List<Members> getMemberList(Map<String, Object> params);
     Members selectByPrimaryKey(String memberid);
     int insert(Members member);
+    int updateByPrimaryKey(Members member);
+    int deleteByPrimaryKey(String memberid);
     int updateBalance(Map<String, Object> params);
 }

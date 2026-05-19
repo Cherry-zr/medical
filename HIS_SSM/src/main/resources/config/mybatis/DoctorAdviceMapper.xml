@@ -18,18 +18,20 @@
     <select id="getCounts" resultType="long" parameterType="java.util.Map">
         SELECT COUNT(*) FROM DOCTORADVICE t
         <where>
-            <if test="daid != null and daid != ''">AND t.DAID LIKE '%${daid}%'</if>
-            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
-            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="daid != null and daid != ''">AND t.DAID LIKE CONCAT('%', #{daid}, '%')</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE CONCAT('%', #{roid}, '%')</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="docid != null and docid != ''">AND t.DOCID LIKE CONCAT('%', #{docid}, '%')</if>
         </where>
     </select>
 
     <select id="getAdviceList" resultMap="BaseResultMap" parameterType="java.util.Map">
         SELECT <include refid="Base_Column_List"/> FROM DOCTORADVICE t
         <where>
-            <if test="daid != null and daid != ''">AND t.DAID LIKE '%${daid}%'</if>
-            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
-            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
+            <if test="daid != null and daid != ''">AND t.DAID LIKE CONCAT('%', #{daid}, '%')</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE CONCAT('%', #{roid}, '%')</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="docid != null and docid != ''">AND t.DOCID LIKE CONCAT('%', #{docid}, '%')</if>
         </where>
         ORDER BY t.CREATEDATE DESC
         LIMIT #{startIndex}, #{pageSize}
@@ -53,4 +55,16 @@
                 #{docid,jdbcType=VARCHAR}, #{results,jdbcType=VARCHAR}, #{prescription,jdbcType=VARCHAR}, 
                 #{createdate,jdbcType=DATE}, #{status,jdbcType=VARCHAR})
     </insert>
+
+    <update id="updateByPrimaryKey" parameterType="com.inspur.ssm.pojo.DoctorAdvice">
+        UPDATE DOCTORADVICE
+        SET ROID = #{roid,jdbcType=VARCHAR},
+            MEMBERID = #{memberid,jdbcType=VARCHAR},
+            DOCID = #{docid,jdbcType=VARCHAR},
+            RESULTS = #{results,jdbcType=VARCHAR},
+            PRESCRIPTION = #{prescription,jdbcType=VARCHAR},
+            CREATEDATE = #{createdate,jdbcType=DATE},
+            STATUS = #{status,jdbcType=VARCHAR}
+        WHERE DAID = #{daid,jdbcType=VARCHAR}
+    </update>
 </mapper>

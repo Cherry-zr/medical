@@ -13,6 +13,13 @@ th { background-color: #f2f2f2; }
 .pagination { margin-top: 20px; }
 .pagination a { margin-right: 10px; }
 </style>
+<script type="text/javascript">
+function deleteDept(id) {
+    if (confirm("确认删除该科室吗？")) {
+        window.location.href = "/department/delete?id=" + encodeURIComponent(id);
+    }
+}
+</script>
 </head>
 <body>
 <h2>科室管理</h2>
@@ -34,7 +41,7 @@ th { background-color: #f2f2f2; }
         <td>${dept.createdate}</td>
         <td>
             <a href="/department/toUpdate?id=${dept.departid}">修改</a>
-            <a href="/department/delete?id=${dept.departid}">删除</a>
+            <a href="javascript:deleteDept('${dept.departid}')">删除</a>
         </td>
     </tr>
     </c:forEach>

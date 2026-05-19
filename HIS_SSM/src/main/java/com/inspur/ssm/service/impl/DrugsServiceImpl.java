@@ -35,6 +35,16 @@ public class DrugsServiceImpl implements DrugsService {
     }
 
     @Override
+    public int updateByPrimaryKey(Drugs drugs) {
+        return drugsMapper.updateByPrimaryKey(drugs);
+    }
+
+    @Override
+    public int deleteByPrimaryKey(String drugsid) {
+        return drugsMapper.deleteByPrimaryKey(drugsid);
+    }
+
+    @Override
     public int updateStock(Map<String, Object> params) {
         return drugsMapper.updateStock(params);
     }

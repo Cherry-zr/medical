@@ -20,16 +20,16 @@
     <select id="getCounts" resultType="long" parameterType="java.util.Map">
         SELECT COUNT(*) FROM DRUGS t
         <where>
-            <if test="drugsid != null and drugsid != ''">AND t.DRUGSID LIKE '%${drugsid}%'</if>
-            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+            <if test="drugsid != null and drugsid != ''">AND t.DRUGSID LIKE CONCAT('%', #{drugsid}, '%')</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE CONCAT('%', #{name}, '%')</if>
         </where>
     </select>
 
     <select id="getDrugsList" resultMap="BaseResultMap" parameterType="java.util.Map">
         SELECT <include refid="Base_Column_List"/> FROM DRUGS t
         <where>
-            <if test="drugsid != null and drugsid != ''">AND t.DRUGSID LIKE '%${drugsid}%'</if>
-            <if test="name != null and name != ''">AND t.NAME LIKE '%${name}%'</if>
+            <if test="drugsid != null and drugsid != ''">AND t.DRUGSID LIKE CONCAT('%', #{drugsid}, '%')</if>
+            <if test="name != null and name != ''">AND t.NAME LIKE CONCAT('%', #{name}, '%')</if>
         </where>
         ORDER BY t.INTRODUCEDATE DESC
         LIMIT #{startIndex}, #{pageSize}
@@ -52,5 +52,19 @@
 
     <update id="updateStock" parameterType="java.util.Map">
         UPDATE DRUGS SET NUM = NUM - #{num} WHERE DRUGSID = #{drugsid}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.inspur.ssm.pojo.Drugs">
+        UPDATE DRUGS
+        SET NAME = #{name,jdbcType=VARCHAR},
+            PRICE = #{price,jdbcType=DECIMAL},
+            PURCHASEPRICE = #{purchaseprice,jdbcType=DECIMAL},
+            NUM = #{num,jdbcType=DECIMAL},
+            INTRODUCEDATE = #{introducedate,jdbcType=DATE},
+            PRODUCTDATE = #{productdate,jdbcType=DATE},
+            QUALITYPERIOD = #{qualityperiod,jdbcType=DATE},
+            SUPPLYUNIT = #{supplyunit,jdbcType=VARCHAR},
+            PRODUCTUNIT = #{productunit,jdbcType=VARCHAR}
+        WHERE DRUGSID = #{drugsid,jdbcType=VARCHAR}
     </update>
 </mapper>

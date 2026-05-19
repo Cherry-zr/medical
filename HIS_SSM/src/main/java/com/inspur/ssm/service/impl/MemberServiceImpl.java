@@ -35,6 +35,16 @@ public class MemberServiceImpl implements MemberService {
     }
 
     @Override
+    public int updateByPrimaryKey(Members member) {
+        return membersMapper.updateByPrimaryKey(member);
+    }
+
+    @Override
+    public int deleteByPrimaryKey(String memberid) {
+        return membersMapper.deleteByPrimaryKey(memberid);
+    }
+
+    @Override
     public int updateBalance(Map<String, Object> params) {
         return membersMapper.updateBalance(params);
     }

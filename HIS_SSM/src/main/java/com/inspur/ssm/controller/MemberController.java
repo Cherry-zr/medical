@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import javax.servlet.http.HttpServletRequest;
 import com.inspur.ssm.pojo.Members;
 import com.inspur.ssm.service.MemberService;
+import com.inspur.ssm.service.ParamsService;
 import com.inspur.ssm.util.Page;
 import com.inspur.ssm.util.StringUtil;
 import java.util.HashMap;
@@ -19,17 +20,28 @@ public class MemberController {
     @Autowired
     private MemberService memberService;
 
+    @Autowired
+    private ParamsService paramsService;
+
     @RequestMapping("/queryMemberList")
     public String queryMemberList(HttpServletRequest request) {
-        String membername = request.getParameter("membername");
-        String phone = request.getParameter("phone");
+        String memberid = request.getParameter("memberid");
+        String name = request.getParameter("name");
+        String realname = request.getParameter("realname");
+        String tel = request.getParameter("tel");
         
         Map<String, Object> params = new HashMap<>();
-        if (StringUtil.isNotEmptyString(membername)) {
-            params.put("membername", membername);
+        if (StringUtil.isNotEmptyString(memberid)) {
+            params.put("memberid", memberid);
         }
-        if (StringUtil.isNotEmptyString(phone)) {
-            params.put("phone", phone);
+        if (StringUtil.isNotEmptyString(name)) {
+            params.put("name", name);
+        }
+        if (StringUtil.isNotEmptyString(realname)) {
+            params.put("realname", realname);
+        }
+        if (StringUtil.isNotEmptyString(tel)) {
+            params.put("tel", tel);
         }
 
         Long totalCount = memberService.getCounts(params);
@@ -48,5 +60,37 @@ public class MemberController {
         request.setAttribute("memberList", memberList);
         request.setAttribute("page", page);
         return "memberList";
+    }
+
+    @RequestMapping("/toUpdate")
+    public String toUpdate(HttpServletRequest request) {
+        String id = request.getParameter("id");
+        Members member = memberService.selectByPrimaryKey(id);
+        request.setAttribute("member", member);
+        request.setAttribute("sexList", paramsService.getCode("sex", true, "asc"));
+        return "memberUpdate";
+    }
+
+    @RequestMapping("/update")
+    public String update(HttpServletRequest request, Members member) {
+        Members oldMember = memberService.selectByPrimaryKey(member.getMemberid());
+        if (oldMember == null) {
+            request.setAttribute("message", "会员不存在");
+            request.setAttribute("member", member);
+            request.setAttribute("sexList", paramsService.getCode("sex", true, "asc"));
+            return "memberUpdate";
+        }
+        oldMember.setName(member.getName());
+        oldMember.setPassword(member.getPassword());
+        oldMember.setRole(member.getRole());
+        oldMember.setRealname(member.getRealname());
+        oldMember.setCredit(member.getCredit());
+        oldMember.setSex(member.getSex());
+        oldMember.setAge(member.getAge());
+        oldMember.setTel(member.getTel());
+        oldMember.setBalance(member.getBalance());
+        oldMember.setAnaphylaxis(member.getAnaphylaxis());
+        memberService.updateByPrimaryKey(oldMember);
+        return "redirect:/member/queryMemberList";
     }
 }

@@ -45,4 +45,28 @@ public class SettleController {
         request.setAttribute("page", page);
         return "settleList";
     }
+
+    @RequestMapping("/toUpdate")
+    public String toUpdate(HttpServletRequest request) {
+        String id = request.getParameter("id");
+        CostSettleDetails settle = costSettleDetailsMapper.selectByPrimaryKey(id);
+        request.setAttribute("settle", settle);
+        return "settleUpdate";
+    }
+
+    @RequestMapping("/update")
+    public String update(HttpServletRequest request, CostSettleDetails settle) {
+        CostSettleDetails oldSettle = costSettleDetailsMapper.selectByPrimaryKey(settle.getId());
+        if (oldSettle == null) {
+            request.setAttribute("message", "结算记录不存在");
+            request.setAttribute("settle", settle);
+            return "settleUpdate";
+        }
+        oldSettle.setMemberid(settle.getMemberid());
+        oldSettle.setRoid(settle.getRoid());
+        oldSettle.setSettleamount(settle.getSettleamount());
+        oldSettle.setUserid(settle.getUserid());
+        costSettleDetailsMapper.updateByPrimaryKey(oldSettle);
+        return "redirect:/settle/querySettleList";
+    }
 }

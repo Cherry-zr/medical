@@ -25,12 +25,31 @@ th { background-color: #f2f2f2; }
         <th>缴费ID</th>
         <th>会员ID</th>
         <th>缴费金额</th>
+        <th>余额</th>
         <th>缴费时间</th>
         <th>缴费类型</th>
+        <th>操作人ID</th>
     </tr>
+    <c:forEach items="${paymentList}" var="payment">
+    <tr>
+        <td>${payment.id}</td>
+        <td>${payment.memberid}</td>
+        <td>${payment.rechargeamount}</td>
+        <td>${payment.balance}</td>
+        <td>${payment.createdate}</td>
+        <td>${payment.rechargemethod}</td>
+        <td>${payment.userid}</td>
+    </tr>
+    </c:forEach>
 </table>
 <div class="pagination">
+    <c:if test="${page.pageNo > 1}">
+        <a href="/payment/queryPaymentList?pageNo=${page.pageNo - 1}&memberid=${param.memberid}">上一页</a>
+    </c:if>
     <span>第 ${page.pageNo} 页 / 共 ${page.totalPages} 页</span>
+    <c:if test="${page.pageNo < page.totalPages}">
+        <a href="/payment/queryPaymentList?pageNo=${page.pageNo + 1}&memberid=${param.memberid}">下一页</a>
+    </c:if>
 </div>
 </body>
 </html>

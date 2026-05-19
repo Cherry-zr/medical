@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inspur.ssm.mapper.PaymentDetailsMapper">
+    <resultMap id="BaseResultMap" type="com.inspur.ssm.pojo.PaymentDetails">
+        <result column="ID" property="id" jdbcType="VARCHAR"/>
+        <result column="MEMBERID" property="memberid" jdbcType="VARCHAR"/>
+        <result column="RECHARGEAMOUNT" property="rechargeamount" jdbcType="DECIMAL"/>
+        <result column="BALANCE" property="balance" jdbcType="DECIMAL"/>
+        <result column="RECHARGEMETHOD" property="rechargemethod" jdbcType="VARCHAR"/>
+        <result column="USERID" property="userid" jdbcType="VARCHAR"/>
+        <result column="CREATEDATE" property="createdate" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">ID, MEMBERID, RECHARGEAMOUNT, BALANCE, RECHARGEMETHOD, USERID, CREATEDATE</sql>
+
+    <select id="getCounts" resultType="long" parameterType="java.util.Map">
+        SELECT COUNT(*) FROM PAYMENTDETAILS t
+        <where>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="userid != null and userid != ''">AND t.USERID LIKE CONCAT('%', #{userid}, '%')</if>
+            <if test="rechargemethod != null and rechargemethod != ''">AND t.RECHARGEMETHOD = #{rechargemethod}</if>
+        </where>
+    </select>
+
+    <select id="getPaymentList" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT <include refid="Base_Column_List"/> FROM PAYMENTDETAILS t
+        <where>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="userid != null and userid != ''">AND t.USERID LIKE CONCAT('%', #{userid}, '%')</if>
+            <if test="rechargemethod != null and rechargemethod != ''">AND t.RECHARGEMETHOD = #{rechargemethod}</if>
+        </where>
+        ORDER BY t.CREATEDATE DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT <include refid="Base_Column_List"/> FROM PAYMENTDETAILS WHERE ID = #{id,jdbcType=VARCHAR}
+    </select>
+</mapper>

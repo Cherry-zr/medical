@@ -39,7 +39,7 @@ th { background-color: #f2f2f2; }
         <td>
             <form action="/drugs/issue" method="post">
                 <input type="hidden" name="drugsid" value="${drugs.drugsid}" />
-                <input type="number" name="quantity" min="1" max="${drugs.num}" />
+                <input type="number" name="quantity" min="1" max="${drugs.num}" required />
                 <input type="submit" value="发放" />
             </form>
         </td>

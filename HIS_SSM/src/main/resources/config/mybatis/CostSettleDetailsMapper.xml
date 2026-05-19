@@ -16,16 +16,16 @@
     <select id="getCounts" resultType="long" parameterType="java.util.Map">
         SELECT COUNT(*) FROM COSTSETTLEDETAILS t
         <where>
-            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
-            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE CONCAT('%', #{roid}, '%')</if>
         </where>
     </select>
 
     <select id="getSettleList" resultMap="BaseResultMap" parameterType="java.util.Map">
         SELECT <include refid="Base_Column_List"/> FROM COSTSETTLEDETAILS t
         <where>
-            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE '%${memberid}%'</if>
-            <if test="roid != null and roid != ''">AND t.ROID LIKE '%${roid}%'</if>
+            <if test="memberid != null and memberid != ''">AND t.MEMBERID LIKE CONCAT('%', #{memberid}, '%')</if>
+            <if test="roid != null and roid != ''">AND t.ROID LIKE CONCAT('%', #{roid}, '%')</if>
         </where>
         ORDER BY t.CREATEDATE DESC
         LIMIT #{startIndex}, #{pageSize}
@@ -40,4 +40,18 @@
         VALUES (#{id,jdbcType=VARCHAR}, #{memberid,jdbcType=VARCHAR}, #{roid,jdbcType=VARCHAR}, 
                 #{settleamount,jdbcType=DECIMAL}, #{userid,jdbcType=VARCHAR}, #{createdate,jdbcType=DATE})
     </insert>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        DELETE FROM COSTSETTLEDETAILS WHERE ID = #{id,jdbcType=VARCHAR}
+    </delete>
+
+    <update id="updateByPrimaryKey" parameterType="com.inspur.ssm.pojo.CostSettleDetails">
+        UPDATE COSTSETTLEDETAILS
+        SET MEMBERID = #{memberid,jdbcType=VARCHAR},
+            ROID = #{roid,jdbcType=VARCHAR},
+            SETTLEAMOUNT = #{settleamount,jdbcType=DECIMAL},
+            USERID = #{userid,jdbcType=VARCHAR},
+            CREATEDATE = #{createdate,jdbcType=DATE}
+        WHERE ID = #{id,jdbcType=VARCHAR}
+    </update>
 </mapper>

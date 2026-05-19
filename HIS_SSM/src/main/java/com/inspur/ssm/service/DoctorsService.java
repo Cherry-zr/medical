@@ -9,4 +9,6 @@ public interface DoctorsService {
     List<Doctors> getDoctorList(Map<String, Object> params);
     List<Map<String, Object>> getDoctorsByDept(String departid);
     Doctors selectByPrimaryKey(String docid);
+    int updateByPrimaryKey(Doctors doctor);
+    int deleteByPrimaryKey(String docid);
 }
